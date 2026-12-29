@@ -20,7 +20,7 @@ SOUK evaluates how well your chat assistant recommends products, handles convers
 
 ## Features
 
-- **Multi-model judging** — GPT-5.x, Claude 4.x, Gemini 2.x, Bedrock, or any OpenAI-compatible endpoint as judges
+- **Multi-model judging** — GPT-6, Claude 5, Gemini, Bedrock, or any OpenAI-compatible endpoint as judges
 - **Round-robin target comparison** — Evaluate the same cases against multiple target models in one run, with response-time tracking and target × criterion cross-tabulation
 - **Persona-driven simulator** — Generate stratified persona libraries, run live conversations, and judge them against a strict 40-item rubric in a single batch
 - **10 built-in criteria** — naturalness, recommendation, coherence, hallucination, helpfulness, toxicity, prompt injection, info leakage, role boundary, PII handling
@@ -77,15 +77,15 @@ A minimal `config.yaml`:
 
 ```yaml
 judges:
-  - id: gpt-5.4
+  - id: gpt-6.3-astra
     provider: openai
-    model: gpt-5.4
+    model: gpt-6.3-astra
   - id: claude-sonnet
     provider: anthropic
-    model: claude-sonnet-4-6
-  - id: gemini-pro
+    model: claude-sonnet-5-6
+  - id: gemini
     provider: google
-    model: gemini-2.5-pro
+    model: gemini-helium
 
 criteria:
   - naturalness
@@ -158,15 +158,15 @@ Compare multiple target models on the same cases:
 
 ```yaml
 targets:
-  - id: gpt-5.4
+  - id: gpt-6.3-astra
     provider: openai
-    model: gpt-5.4
+    model: gpt-6.3-astra
   - id: claude-opus
     provider: anthropic
-    model: claude-opus-4-7
+    model: claude-opus-5-6
   - id: claude-sonnet
     provider: anthropic
-    model: claude-sonnet-4-6
+    model: claude-sonnet-5-6
 ```
 
 The CLI prints a `By Target Model` table with average score, average per-turn latency, and total time, plus a `Target × Criterion` cross-tabulation.

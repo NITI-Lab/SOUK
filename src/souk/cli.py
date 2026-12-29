@@ -56,7 +56,7 @@ def main() -> None:
     multiple=True,
     help=(
         "Override judges. Format: provider:model "
-        "(e.g., openai:gpt-5.4, anthropic:claude-opus-4-7, bedrock:us.anthropic.claude-haiku-4-5-20251001-v1:0)"
+        "(e.g., openai:gpt-6.3-astra, anthropic:claude-opus-5-6, bedrock:us.anthropic.claude-haiku-5-5)"
     ),
 )
 def run(

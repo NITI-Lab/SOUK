@@ -2,7 +2,7 @@
 
 Given a persona + conversation history + optional behaviour-injection hints,
 produces the user's next message in English by default. The generator is
-designed to be cheap (gpt-5.4-mini by default) since it runs per-turn for
+designed to be cheap (gpt-6-luna by default) since it runs per-turn for
 every conversation in a large batch.
 
 The generator also returns a lightweight ``status`` flag so the runner can
@@ -86,7 +86,7 @@ def build_user_system_prompt(persona: Persona, injections: list[BehaviorInjector
 
 @dataclass
 class UserLLMConfig:
-    model: str = "gpt-5.4-mini"
+    model: str = "gpt-6-luna"
     api_key_env: str = "OPENAI_API_KEY"
     base_url: str | None = None
     temperature: float = 0.8

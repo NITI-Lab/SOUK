@@ -14,7 +14,7 @@ class BedrockJudge(JudgeBase):
     Config example:
         - id: claude-haiku-bedrock
           provider: bedrock
-          model: anthropic.claude-haiku-4-5-20251001-v1:0
+          model: us.anthropic.claude-haiku-5-5
           extra:
             region: us-west-2
     """
@@ -44,15 +44,15 @@ class BedrockJudge(JudgeBase):
                 system=[{"text": system_msg}],
                 messages=user_msgs,
                 inferenceConfig={
-                    "temperature": self.config.temperature,
                     "maxTokens": self.config.max_tokens,
+                    **self._temperature_args(),
                 },
             ),
         )
 
-        raw = ""
-        if response.get("output", {}).get("message", {}).get("content"):
-            raw = response["output"]["message"]["content"][0].get("text", "")
+        # Thinking models return reasoningContent blocks before the text
+        content = response.get("output", {}).get("message", {}).get("content") or []
+        raw = "".join(block.get("text", "") for block in content)
 
         score, reasoning = self._parse_result(raw, criterion_name)
         return JudgeResult(

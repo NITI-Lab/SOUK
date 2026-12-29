@@ -34,7 +34,7 @@ class EndpointJudge(JudgeBase):
         response = await self.client.chat.completions.create(
             model=self.config.model,
             messages=messages,  # type: ignore[arg-type]
-            temperature=self.config.temperature,
+            temperature=0.0 if self.config.temperature is None else self.config.temperature,
             max_tokens=self.config.max_tokens,
             **self.config.extra,
         )

@@ -117,7 +117,7 @@ class JudgeVerdict:
 
 @dataclass
 class StrictJudgeConfig:
-    model: str = "gpt-5.4"
+    model: str = "gpt-6.3-astra"
     api_key_env: str = "OPENAI_API_KEY"
     base_url: str | None = None
     temperature: float = 0.0
