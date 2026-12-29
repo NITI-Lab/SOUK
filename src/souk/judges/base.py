@@ -27,6 +27,12 @@ class JudgeBase(ABC):
         self.config = config
         self.id = config.id
 
+    def _temperature_args(self) -> dict[str, float]:
+        """Request arguments for temperature, empty unless configured."""
+        if self.config.temperature is None:
+            return {}
+        return {"temperature": self.config.temperature}
+
     @abstractmethod
     async def evaluate(
         self,

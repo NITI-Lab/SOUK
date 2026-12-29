@@ -3,7 +3,7 @@
 The OpenAI API split ``max_tokens`` into ``max_completion_tokens`` for
 GPT-5.x models, and GPT-5.x also rejects ``temperature!=1`` in some
 deployments. We don't know the target model's capabilities a priori
-(users may plug in gpt-5.4-mini, gpt-4o-mini, or an Azure deployment),
+(users may plug in gpt-6-luna, gpt-4o-mini, or an Azure deployment),
 so this helper tries the newest parameter shape first and gracefully
 retries on ``BadRequestError`` so a single call site works across both
 generations.

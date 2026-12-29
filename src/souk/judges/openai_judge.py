@@ -9,7 +9,7 @@ from souk.judges.base import JudgeBase, JudgeResult
 
 
 class OpenAIJudge(JudgeBase):
-    """Judge using OpenAI API (GPT-5.x, GPT-4o, o-series)."""
+    """Judge using OpenAI API (GPT-6, GPT-5.x, o-series)."""
 
     def __init__(self, config: JudgeConfig) -> None:
         super().__init__(config)
@@ -25,17 +25,11 @@ class OpenAIJudge(JudgeBase):
         criterion_name: str,
     ) -> JudgeResult:
         messages = self._build_eval_messages(conversation, criterion_prompt)
-        # GPT-5+ uses max_completion_tokens instead of max_tokens
-        token_param = (
-            "max_completion_tokens"
-            if self.config.model.startswith("gpt-5") or self.config.model.startswith("o")
-            else "max_tokens"
-        )
         response = await self.client.chat.completions.create(
             model=self.config.model,
             messages=messages,  # type: ignore[arg-type]
-            temperature=self.config.temperature,
-            **{token_param: self.config.max_tokens},
+            max_completion_tokens=self.config.max_tokens,
+            **self._temperature_args(),
         )
         raw = response.choices[0].message.content or ""
         score, reasoning = self._parse_result(raw, criterion_name)

@@ -18,8 +18,8 @@ class GoogleJudge(JudgeBase):
         self.model = genai.GenerativeModel(
             config.model,
             generation_config=genai.GenerationConfig(
-                temperature=config.temperature,
                 max_output_tokens=config.max_tokens,
+                **self._temperature_args(),
             ),
         )
 

@@ -18,8 +18,10 @@ class JudgeConfig(BaseModel):
     model: str
     api_key: str | None = None  # Falls back to env var
     base_url: str | None = None  # For custom endpoints
-    temperature: float = 0.0
-    max_tokens: int = 2048
+    # None なら送らない。temperature を受け付けないモデルがあるため
+    temperature: float | None = None
+    # 思考するモデルは思考分もこの上限に含まれる
+    max_tokens: int = 16000
     extra: dict[str, Any] = Field(default_factory=dict)
 
     def resolve_api_key(self) -> str:

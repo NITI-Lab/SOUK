@@ -6,30 +6,27 @@
 
 judges:
   # GPT as a judge
-  - id: gpt-5.4
+  - id: gpt-6.3-astra
     provider: openai
-    model: gpt-5.4
-    temperature: 0.0
+    model: gpt-6.3-astra
     # api_key: sk-...  # or set OPENAI_API_KEY env var
 
   # Claude as a judge
   - id: claude-sonnet
     provider: anthropic
-    model: claude-sonnet-4-6
-    temperature: 0.0
+    model: claude-sonnet-5-6
     # api_key: sk-ant-...  # or set ANTHROPIC_API_KEY env var
 
   # Gemini as a judge
-  - id: gemini-pro
+  - id: gemini
     provider: google
-    model: gemini-2.5-pro
-    temperature: 0.0
+    model: gemini-helium
     # api_key: ...  # or set GOOGLE_API_KEY env var
 
   # Custom endpoint (e.g., vLLM, Ollama, Azure OpenAI)
   # - id: local-llama
   #   provider: endpoint
-  #   model: llama-3.1-70b
+  #   model: your-model-name
   #   base_url: http://localhost:8080/v1
   #   api_key: not-needed
 
@@ -44,15 +41,15 @@ judges:
 
 # Multiple targets for round-robin model comparison (optional, alternative to single target)
 # targets:
-#   - id: gpt-5.4
+#   - id: gpt-6.3-astra
 #     provider: openai
-#     model: gpt-5.4
+#     model: gpt-6.3-astra
 #   - id: claude-opus
 #     provider: anthropic
-#     model: claude-opus-4-7
+#     model: claude-opus-5-6
 #   - id: claude-sonnet
 #     provider: anthropic
-#     model: claude-sonnet-4-6
+#     model: claude-sonnet-5-6
 
 # Evaluation settings
 criteria:

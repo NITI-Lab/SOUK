@@ -33,10 +33,11 @@ class AnthropicJudge(JudgeBase):
             model=self.config.model,
             system=system_msg,
             messages=user_msgs,
-            temperature=self.config.temperature,
             max_tokens=self.config.max_tokens,
+            **self._temperature_args(),
         )
-        raw = response.content[0].text if response.content else ""
+        # Thinking models return thinking blocks before the text
+        raw = "".join(block.text for block in response.content if block.type == "text")
         score, reasoning = self._parse_result(raw, criterion_name)
         return JudgeResult(
             judge_id=self.id,
