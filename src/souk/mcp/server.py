@@ -16,8 +16,7 @@ try:
     from mcp.types import TextContent, Tool
 except ImportError:
     print(
-        "MCP SDK not installed. Install with: "
-        "pip install 'souk[mcp] @ git+https://github.com/NITI-Lab/souk.git'",
+        "MCP SDK not installed. Install with: pip install 'souk[mcp] @ git+https://github.com/NITI-Lab/souk.git'",
         file=sys.stderr,
     )
     sys.exit(1)
