@@ -9,7 +9,6 @@
 [![CI](https://github.com/NITI-Lab/SOUK/actions/workflows/ci.yml/badge.svg)](https://github.com/NITI-Lab/SOUK/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![PyPI version](https://img.shields.io/pypi/v/souk.svg)](https://pypi.org/project/souk/)
 
 [Japanese (日本語)](README.ja.md) | [Chinese (中文)](README.zh.md)
 
@@ -34,7 +33,7 @@ SOUK evaluates how well your chat assistant recommends products, handles convers
 ## Quick Start
 
 ```bash
-pip install souk
+pip install git+https://github.com/NITI-Lab/souk.git
 
 # Configure judges and run
 souk run config.yaml
@@ -53,16 +52,16 @@ souk models
 
 ```bash
 # Basic
-pip install souk
+pip install git+https://github.com/NITI-Lab/souk.git
 
 # With MCP server support
-pip install "souk[mcp]"
+pip install "souk[mcp] @ git+https://github.com/NITI-Lab/souk.git"
 
 # With AWS Bedrock support
-pip install "souk[bedrock]"
+pip install "souk[bedrock] @ git+https://github.com/NITI-Lab/souk.git"
 
 # Everything
-pip install "souk[all]"
+pip install "souk[all] @ git+https://github.com/NITI-Lab/souk.git"
 ```
 
 ## Configuration

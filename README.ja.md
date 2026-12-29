@@ -9,7 +9,6 @@
 [![CI](https://github.com/NITI-Lab/SOUK/actions/workflows/ci.yml/badge.svg)](https://github.com/NITI-Lab/SOUK/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![PyPI version](https://img.shields.io/pypi/v/souk.svg)](https://pypi.org/project/souk/)
 
 [English](README.md) | [中文](README.zh.md)
 
@@ -32,7 +31,7 @@ SOUKは、チャットアシスタントが商品をどれだけ上手く推薦�
 ## クイックスタート
 
 ```bash
-pip install souk
+pip install git+https://github.com/NITI-Lab/souk.git
 
 # ジャッジを設定して実行
 souk run config.yaml
@@ -51,16 +50,16 @@ souk models
 
 ```bash
 # 基本
-pip install souk
+pip install git+https://github.com/NITI-Lab/souk.git
 
 # MCPサーバーサポート付き
-pip install "souk[mcp]"
+pip install "souk[mcp] @ git+https://github.com/NITI-Lab/souk.git"
 
 # AWS Bedrockサポート付き
-pip install "souk[bedrock]"
+pip install "souk[bedrock] @ git+https://github.com/NITI-Lab/souk.git"
 
 # 全部入り
-pip install "souk[all]"
+pip install "souk[all] @ git+https://github.com/NITI-Lab/souk.git"
 ```
 
 ## 設定

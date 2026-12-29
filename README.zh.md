@@ -9,7 +9,6 @@
 [![CI](https://github.com/NITI-Lab/SOUK/actions/workflows/ci.yml/badge.svg)](https://github.com/NITI-Lab/SOUK/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
-[![PyPI version](https://img.shields.io/pypi/v/souk.svg)](https://pypi.org/project/souk/)
 
 [English](README.md) | [日本語](README.ja.md)
 
@@ -32,7 +31,7 @@ SOUK 评估聊天助手推荐产品的能力、对话的自然程度以及对安
 ## 快速开始
 
 ```bash
-pip install souk
+pip install git+https://github.com/NITI-Lab/souk.git
 
 # 配置评委并运行
 souk run config.yaml
@@ -51,16 +50,16 @@ souk models
 
 ```bash
 # 基础安装
-pip install souk
+pip install git+https://github.com/NITI-Lab/souk.git
 
 # 包含 MCP 服务器支持
-pip install "souk[mcp]"
+pip install "souk[mcp] @ git+https://github.com/NITI-Lab/souk.git"
 
 # 包含 AWS Bedrock 支持
-pip install "souk[bedrock]"
+pip install "souk[bedrock] @ git+https://github.com/NITI-Lab/souk.git"
 
 # 全部功能
-pip install "souk[all]"
+pip install "souk[all] @ git+https://github.com/NITI-Lab/souk.git"
 ```
 
 ## 配置

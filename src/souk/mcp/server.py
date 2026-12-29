@@ -15,7 +15,11 @@ try:
     from mcp.server.stdio import stdio_server
     from mcp.types import TextContent, Tool
 except ImportError:
-    print("MCP SDK not installed. Install with: pip install 'souk[mcp]'", file=sys.stderr)
+    print(
+        "MCP SDK not installed. Install with: "
+        "pip install 'souk[mcp] @ git+https://github.com/NITI-Lab/souk.git'",
+        file=sys.stderr,
+    )
     sys.exit(1)
 
 from souk.cases import load_cases
